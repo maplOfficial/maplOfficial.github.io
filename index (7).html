@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0f1f3d">
+<title>MAPL | Corporate Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f1f3d;--navy2:#1a3260;--gold:#d4a84b;--gold2:#f0d28a;--ink:#1c2a44;--muted:#6b7a93;--line:#e0e6f0;--bg:#eef2f8;--shadow:0 14px 38px rgba(15,31,61,.10)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 0 0,rgba(36,87,167,.10),transparent 40%),radial-gradient(ellipse at 100% 20%,rgba(212,168,75,.10),transparent 35%),var(--bg)}
+body.bn{font-family:'Noto Sans Bengali','DM Sans',sans-serif}
+body.bn *{letter-spacing:0!important;line-height:1.6}
+.shell{max-width:1440px;margin:auto;padding:26px 32px 34px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.identity{display:flex;align-items:center;gap:14px}
+.logo-wrap{width:56px;height:56px;background:#fff;border-radius:16px;padding:7px;display:grid;place-items:center;box-shadow:var(--shadow);border:2px solid var(--gold)}
+.logo-wrap img{width:100%;height:100%;object-fit:contain}
+.company{font-weight:800;letter-spacing:.08em;font-size:17px;color:var(--navy)}
+.tagline{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px}
+.top-actions{display:flex;gap:10px;align-items:center}
+.location,.lang-btn{border:1px solid var(--line);background:#fff;color:var(--navy2);border-radius:999px;padding:10px 15px;font:inherit;font-size:11px;font-weight:700;letter-spacing:.05em;box-shadow:0 4px 12px rgba(15,31,61,.05)}
+.lang-btn{cursor:pointer;background:var(--navy);color:var(--gold2);border-color:var(--navy);transition:.2s}
+.lang-btn:hover{background:var(--navy2)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(380px,.9fr);gap:18px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.clock-panel{position:relative;overflow:hidden;padding:30px 34px;min-height:300px;color:#fff;border:0;background:linear-gradient(135deg,#0c1a36 0%,#183463 60%,#24498a 100%)}
+.clock-panel:before{content:'';position:absolute;width:340px;height:340px;border:1px solid rgba(240,210,138,.18);border-radius:50%;right:-100px;top:-130px;box-shadow:0 0 0 30px rgba(240,210,138,.04),0 0 0 62px rgba(240,210,138,.025)}
+.clock-panel:after{content:'MAPL';position:absolute;right:24px;bottom:-46px;font-size:150px;font-weight:800;letter-spacing:-.08em;color:rgba(255,255,255,.04);pointer-events:none}
+.eyebrow{position:relative;z-index:1;display:flex;align-items:center;gap:9px;color:var(--gold2);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.live-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 5px rgba(212,168,75,.22)}
+.time-row{position:relative;z-index:1;display:flex;align-items:baseline;gap:12px;margin:22px 0 8px}
+.time{font-size:clamp(64px,8vw,108px);line-height:.98;letter-spacing:-.075em;font-weight:800;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#f0d28a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seconds{display:inline-block;letter-spacing:0;font-size:.36em;margin-left:14px;color:var(--gold2);-webkit-text-fill-color:var(--gold2)}
+.ampm{font-size:clamp(15px,2vw,22px);font-weight:700;display:inline-block;letter-spacing:0;margin-left:12px;-webkit-text-fill-color:var(--gold2);color:var(--gold2)}
+.zone{font-size:12px;color:var(--gold2);font-weight:700;letter-spacing:.08em}
+.weekday{position:relative;z-index:1;font-size:18px;color:#e6edf8;font-weight:600}
+.calendar-strip{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.date-chip{border:1px solid rgba(240,210,138,.25);background:rgba(255,255,255,.07);border-radius:11px;padding:9px 13px;font-size:12px;color:#c3d0e6}
+.date-chip b{color:#fff;font-weight:600}
+.prayer-panel{padding:24px}
+.section-title{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.section-title h2{font-size:17px;margin:0;color:var(--navy)}
+.section-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.text-btn{border:0;background:transparent;color:#2457a7;font:inherit;font-size:11px;font-weight:700;cursor:pointer;padding:5px}
+.next-prayer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:16px;margin-bottom:13px;color:#fff;background:linear-gradient(110deg,#0f1f3d,#24498a);box-shadow:0 8px 20px rgba(15,31,61,.22)}
+.next-prayer small{color:#b8c6df;font-size:11px}
+.next-prayer strong{display:block;color:var(--gold2);font-size:20px;margin-top:3px}
+.countdown{text-align:right;color:#b8c6df;font-size:11px}
+.countdown b{display:block;font-size:17px;color:#fff;font-variant-numeric:tabular-nums;margin-top:3px}
+.prayer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.pray{padding:13px 3px 11px;text-align:center;border-radius:13px;min-width:0;border:1px solid transparent}
+.pray span{display:block;font-size:11px;font-weight:600}
+.pray b{display:block;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pray:nth-child(1){background:#e8efff}.pray:nth-child(1) span{color:#2f5bd0}
+.pray:nth-child(2){background:#fff4d9}.pray:nth-child(2) span{color:#b07a06}
+.pray:nth-child(3){background:#ffe9dc}.pray:nth-child(3) span{color:#c2561c}
+.pray:nth-child(4){background:#ffe3ea}.pray:nth-child(4) span{color:#c2335a}
+.pray:nth-child(5){background:#ece6ff}.pray:nth-child(5) span{color:#6a3fd0}
+.pray.active{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,168,75,.25)}
+.note{font-size:10px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+.directory{margin-top:30px}
+.directory-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:16px}
+.directory-head h2{font-size:22px;margin:0;color:var(--navy);letter-spacing:-.02em}
+.directory-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.app-count{font-size:10px;color:var(--navy);letter-spacing:.1em;font-weight:800;border:1px solid var(--gold);background:#fff8e6;border-radius:99px;padding:8px 13px}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.app-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:168px;padding:22px;border-radius:22px;color:#fff;text-decoration:none;overflow:hidden;border:0;box-shadow:0 14px 30px var(--sh);background:linear-gradient(135deg,var(--c1),var(--c2));transition:transform .2s,box-shadow .2s}
+.app-card:before{content:'';position:absolute;width:170px;height:170px;border-radius:50%;right:-50px;top:-60px;background:rgba(255,255,255,.14)}
+.app-card:after{content:'↗';position:absolute;right:20px;bottom:18px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:15px;transition:.2s}
+.app-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px var(--sh)}
+.app-card:hover:after{background:#fff;color:var(--c2)}
+.app-icon{position:relative;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}
+.app-text{position:relative;padding-right:44px}
+.app-text h3{font-size:17px;margin:0 0 5px;font-weight:700}
+.app-text p{font-size:11px;margin:0;line-height:1.5;color:rgba(255,255,255,.85)}
+.c-teal{--c1:#14b8d4;--c2:#0b6e99;--sh:rgba(11,110,153,.28)}
+.c-rose{--c1:#f0507a;--c2:#c2185b;--sh:rgba(194,24,91,.28)}
+.c-green{--c1:#18b58a;--c2:#0a7d63;--sh:rgba(10,125,99,.28)}
+.c-blue{--c1:#3b82f6;--c2:#1d4ed8;--sh:rgba(29,78,216,.28)}
+.c-violet{--c1:#8b5cf6;--c2:#5b21b6;--sh:rgba(91,33,182,.28)}
+.c-amber{--c1:#f59e0b;--c2:#d9560b;--sh:rgba(217,86,11,.28)}
+.app-card-static{cursor:default}.app-card-static:after{display:none}.app-card-static:hover{transform:none;box-shadow:0 14px 30px var(--sh)}
+
+.weather-section{margin-top:22px;padding:24px}
+.weather-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.weather-section .eyebrow{color:#b07a06}.weather-section .live-dot{background:var(--gold)}
+.weather-refresh{border:1px solid var(--line);background:#eef3fc;color:#2457a7;border-radius:999px;padding:8px 13px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.weather-refresh:hover{background:#e0eafa}
+.weather-loading{color:var(--muted);font-size:12px;padding:18px 0}
+.weather-current-card{margin-top:16px;padding:20px;border-radius:18px;color:#fff;background:linear-gradient(120deg,#1d4ed8,#0ea5e9)}
+.weather-main{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.weather-symbol{font-size:58px;line-height:1}
+.weather-temp{font-size:clamp(42px,5vw,62px);font-weight:800;letter-spacing:-.07em;line-height:1}
+.weather-temp small{font-size:19px;letter-spacing:0;opacity:.8}
+.weather-condition{font-size:14px;margin-top:5px;font-weight:600;opacity:.95}
+.weather-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.weather-stat{border-radius:13px;padding:11px 13px;font-size:11px;color:rgba(255,255,255,.9);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25)}
+.weather-stat b{display:block;color:#fff;font-size:15px;margin-top:4px}
+.weather-forecast{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.forecast-day{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:142px;padding:13px 8px;text-align:center;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#fff,#f3f7fd);box-shadow:0 3px 12px rgba(15,31,61,.05)}
+.forecast-day strong{font-size:12px;color:#2457a7}
+.forecast-icon{font-size:25px;margin:8px 0 5px}
+.forecast-condition{font-size:10px;color:var(--muted);min-height:28px;display:flex;align-items:center}
+.forecast-temp{font-size:12px;font-weight:700;margin-top:5px}
+.forecast-rain{font-size:10px;color:#1d78d8;margin-top:6px}
+.weather-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;color:var(--muted);font-size:10px}
+.footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:10px}
+
+@media(max-width:950px){.hero{grid-template-columns:1fr}}
+@media(max-width:620px){
+.shell{padding:14px 12px 24px}.topbar{align-items:flex-start;margin-bottom:16px}
+.logo-wrap{width:44px;height:44px;border-radius:12px}.company{font-size:12px}.tagline{font-size:8px}
+.top-actions{flex-direction:column;align-items:flex-end;gap:6px}.location,.lang-btn{font-size:9px;padding:7px 10px}
+.clock-panel{padding:23px 19px;min-height:255px}.time{font-size:clamp(52px,14.5vw,76px)}.weekday{font-size:15px}.date-chip{font-size:10px;padding:8px 9px}
+.prayer-panel{padding:19px 14px}.pray{padding:11px 1px}.pray span{font-size:10px}.pray b{font-size:11px}
+.app-grid{grid-template-columns:1fr;gap:12px}.app-card{min-height:140px}
+.weather-section{padding:18px 14px}.weather-meta{grid-template-columns:1fr 1fr}.weather-symbol{font-size:48px}
+.weather-forecast{grid-template-columns:repeat(2,1fr);gap:8px}.forecast-day:last-child{grid-column:1/-1}
+.footer{flex-direction:column}}
+
+/* Weather: navy & gold */
+.weather-current-card{background:linear-gradient(135deg,#0c1a36,#183463 65%,#24498a);border:1px solid rgba(212,168,75,.5);box-shadow:0 12px 28px rgba(15,31,61,.25)}
+.weather-temp{color:var(--gold2)}.weather-condition{color:#e6edf8}
+.weather-stat{background:rgba(255,255,255,.06);border:1px solid rgba(240,210,138,.3);color:#b8c6df}
+.weather-stat b{color:var(--gold2)}
+.forecast-day{background:linear-gradient(180deg,#183463,#0f1f3d);border:1px solid rgba(212,168,75,.4);box-shadow:0 8px 20px rgba(15,31,61,.18)}
+.forecast-day strong{color:var(--gold2)}.forecast-condition{color:#b8c6df}.forecast-temp{color:#fff}.forecast-rain{color:var(--gold)}
+
+/* Hidden Database Directory */
+.db-section{display:none;margin-top:30px;padding:24px;border-radius:24px;background:linear-gradient(135deg,#0c1a36,#183463);border:1px solid rgba(212,168,75,.5);box-shadow:0 16px 36px rgba(15,31,61,.25);color:#fff}
+.db-section.open{display:block}
+.db-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+.db-head h2{margin:0;font-size:21px;color:var(--gold2)}.db-head p{margin:5px 0 0;font-size:12px;color:#b8c6df}
+.db-close{border:1px solid rgba(240,210,138,.4);background:transparent;color:var(--gold2);border-radius:999px;padding:8px 13px;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.db-close:hover{background:rgba(240,210,138,.12)}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.db-item{display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:16px;text-decoration:none;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(240,210,138,.25);transition:.2s}
+.db-item:hover{background:rgba(255,255,255,.13);border-color:var(--gold);transform:translateY(-3px)}
+.db-item.empty{opacity:.65}
+.xl{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:linear-gradient(135deg,#21a366,#107c41)}
+.db-item h3{margin:0 0 3px;font-size:14px}.db-item p{margin:0;font-size:11px;color:#b8c6df}
+.db-open{margin-left:auto;color:var(--gold2);font-size:16px}
+@media(max-width:620px){.db-section{padding:18px 14px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="topbar"><div class="identity"><div class="logo-wrap"><img src="https://modinaautopartsltd.com/_next/static/media/logo.40df2f61.svg" alt="MAPL"></div><div><div class="company">MODINA AUTO PARTS LTD.</div><div class="tagline" data-i18n="tagline">Corporate Website Portal</div></div></div><div class="top-actions"><div class="location">● &nbsp; JASHORE, BANGLADESH</div><button class="lang-btn" id="langToggle" type="button">বাংলা</button></div></header>
+
+<section class="hero">
+<div class="panel clock-panel"><div class="eyebrow"><i class="live-dot"></i><span data-i18n="bdTime">BANGLADESH STANDARD TIME · UTC +06:00</span></div><div class="time-row"><div class="time" id="clock">--:--<span class="seconds">:--</span></div><div class="zone">BST</div></div><div class="weekday" id="weekday">Loading date…</div><div class="calendar-strip"><div class="date-chip"><span data-i18n="bangla">Bangla</span> · <b id="banglaDate">--</b></div><div class="date-chip"><span data-i18n="hijri">Hijri</span> · <b id="hijriDate">--</b></div><div class="date-chip"><span data-i18n="gregorian">Gregorian</span> · <b id="gregDate">--</b></div></div></div>
+<div class="panel prayer-panel"><div class="section-title"><div><h2 data-i18n="prayerTitle">Prayer Times</h2><div class="section-sub" data-i18n="prayerSub">Jashore, Bangladesh · Daily schedule</div></div><button class="text-btn" id="refreshPrayer" type="button">↻ <span data-i18n="refresh">Refresh</span></button></div><div class="next-prayer"><div><small data-i18n="nextPrayer">NEXT PRAYER</small><strong id="nextName">Loading…</strong></div><div class="countdown"><span data-i18n="remaining">TIME REMAINING</span><b id="countdown">--:--:--</b></div></div><div class="prayer-grid" id="prayerGrid"><div class="pray"><span>Fajr</span><b>--:--</b></div><div class="pray"><span>Dhuhr</span><b>--:--</b></div><div class="pray"><span>Asr</span><b>--:--</b></div><div class="pray"><span>Maghrib</span><b>--:--</b></div><div class="pray"><span>Isha</span><b>--:--</b></div></div><div class="note" id="prayerNote">Prayer schedule requires an internet connection.</div></div>
+</section>
+
+<section class="directory"><div class="directory-head"><div><h2 data-i18n="directory">Website Directory</h2><p data-i18n="directorySub">Your essential MAPL business websites in one place</p></div><div class="app-count">06 &nbsp; <span data-i18n="websites">WEBSITES</span></div></div><div class="app-grid">
+<a class="app-card c-teal" href="https://modina-claim-database2026.pages.dev/" target="_blank" rel="noopener"><div class="app-icon">✦</div><div class="app-text"><h3>TVS Claim Data Entry</h3><p data-i18n="tvsClaimDesc">TVS claim database & tracking</p></div></a>
+<a class="app-card c-rose" href="https://maplofficial.github.io/Complain_Cell" target="_blank" rel="noopener"><div class="app-icon">◈</div><div class="app-text"><h3>Complaint Cell</h3><p data-i18n="complaintDesc">Complaint & claim management</p></div></a>
+<a class="app-card c-green" href="https://maplofficial.github.io/purchase-import" target="_blank" rel="noopener"><div class="app-icon">⇄</div><div class="app-text"><h3>Purchase & Import</h3><p data-i18n="purchaseDesc">Purchase orders & import tracking</p></div></a>
+<a class="app-card c-blue" href="https://rakib-mapl-database.github.io/tvs" target="_blank" rel="noopener"><div class="app-icon">▥</div><div class="app-text"><h3>Sales Portal</h3><p data-i18n="salesDesc">Sales & performance dashboard</p></div></a>
+<a class="app-card c-amber" href="https://maplofficial.github.io/warehouse-monitoring/" target="_blank" rel="noopener"><div class="app-icon">⌂</div><div class="app-text"><h3>Warehouse Monitoring</h3><p data-i18n="warehouseDesc">Warehouse activity & stock monitoring</p></div></a>
+<a class="app-card c-violet" href="https://maplofficial.github.io/purchase-import/brand-stock.html" target="_blank" rel="noopener"><div class="app-icon">▤</div><div class="app-text"><h3>Brand Stock</h3><p data-i18n="brandStockDesc">Brand-wise stock overview</p></div></a>
+</div></section>
+
+<section class="db-section" id="dbDirectory"><div class="db-head"><div><h2 data-i18n="dbTitle">Database Directory</h2><p data-i18n="dbSub">Excel sheet links for internal use</p></div><button class="db-close" id="dbClose" type="button" data-i18n="dbHide">Hide</button></div><div class="db-grid" id="dbGrid"></div></section>
+
+<section class="panel weather-section" aria-label="Jashore weather">
+<div class="weather-top"><div><div class="eyebrow"><span class="live-dot"></span><span data-i18n="weatherLive">LIVE WEATHER · FIXED LOCATION</span></div><h2 style="font-size:19px;margin:9px 0 3px;color:var(--navy)" data-i18n="weatherTitle">Jashore Weather</h2><div class="section-sub" data-i18n="weatherLocation">Jashore, Khulna, Bangladesh</div></div><button class="weather-refresh" id="refreshWeather" type="button">↻ <span data-i18n="refresh">Refresh</span></button></div>
+<div id="weatherContent" class="weather-loading" data-i18n="weatherLoading">Loading live weather for Jashore…</div>
+<div class="weather-foot"><span id="weatherUpdated" data-i18n="weatherAuto">Automatically refreshes every 15 minutes</span><span>Source: Open-Meteo</span></div>
+</section>
+
+<footer class="footer"><span>© <span id="yearNow"></span> Modina Auto Parts Ltd. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="footerNote">Live clock · Prayer schedule · Jashore weather</span></footer>
+</main>
+<script>
+const TZ='Asia/Dhaka';let lang=localStorage.getItem('maplLang')||'en';
+const T={en:{tagline:'Corporate Website Portal',weatherLive:'LIVE WEATHER · FIXED LOCATION',weatherTitle:'Jashore Weather',weatherLocation:'Jashore, Khulna, Bangladesh',weatherLoading:'Loading live weather for Jashore…',weatherAuto:'Automatically refreshes every 15 minutes',weatherError:'Weather data is temporarily unavailable. Please refresh.',feelsLike:'Feels like',humidity:'Humidity',wind:'Wind',rainChance:'Rain chance',today:'Today',updated:'Updated',bdTime:'BANGLADESH STANDARD TIME · UTC +06:00',bangla:'Bangla',hijri:'Hijri',gregorian:'Gregorian',prayerTitle:'Prayer Times',prayerSub:'Jashore, Bangladesh · Daily schedule',refresh:'Refresh',nextPrayer:'NEXT PRAYER',remaining:'TIME REMAINING',directory:'Website Directory',tvsClaimDesc:'TVS claim data entry & tracking',dbTitle:'Database Directory',dbSub:'Excel sheet links for internal use',dbHide:'Hide',dbEmpty:'Link not added',directorySub:'Your essential MAPL business websites in one place',websites:'WEBSITES',complaintDesc:'Complaint & claim management',purchaseDesc:'Purchase orders & import tracking',salesDesc:'Sales & performance dashboard',warehouseDesc:'Warehouse activity & stock monitoring',brandStockDesc:'Brand-wise stock overview',rights:'All rights reserved.',footerNote:'Live clock · Prayer schedule · Jashore weather',prayerLoading:'Loading prayer schedule for Jashore…',prayerError:'Unable to load prayer times. Check your internet connection and refresh.',prayerReady:'Prayer times for Jashore · Calculation method: Karachi',fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',tomorrowFajr:'Tomorrow · Fajr'},
+bn:{tagline:'কর্পোরেট ওয়েবসাইট পোর্টাল',weatherLive:'লাইভ আবহাওয়া · নির্দিষ্ট অবস্থান',weatherTitle:'যশোরের আবহাওয়া',weatherLocation:'যশোর, খুলনা, বাংলাদেশ',weatherLoading:'যশোরের লাইভ আবহাওয়া লোড হচ্ছে…',weatherAuto:'প্রতি ১৫ মিনিটে স্বয়ংক্রিয়ভাবে আপডেট হয়',weatherError:'আবহাওয়ার তথ্য পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।',feelsLike:'অনুভূত তাপমাত্রা',humidity:'আর্দ্রতা',wind:'বাতাসের গতি',rainChance:'বৃষ্টির সম্ভাবনা',today:'আজ',updated:'আপডেট',bdTime:'বাংলাদেশ সময় · UTC +06:00',bangla:'বাংলা',hijri:'হিজরি',gregorian:'ইংরেজি',prayerTitle:'নামাজের সময়সূচি',prayerSub:'যশোর, বাংলাদেশ · দৈনিক সময়',refresh:'রিফ্রেশ',nextPrayer:'পরবর্তী ওয়াক্ত',remaining:'সময় বাকি',directory:'ওয়েবসাইট ডিরেক্টরি',tvsClaimDesc:'TVS ক্লেইম ডেটা এন্ট্রি ও ট্র্যাকিং',dbTitle:'ডেটাবেস ডিরেক্টরি',dbSub:'অভ্যন্তরীণ ব্যবহারের এক্সেল শিটের লিংক',dbHide:'লুকান',dbEmpty:'লিংক যোগ করা হয়নি',directorySub:'MAPL-এর প্রয়োজনীয় ব্যবসায়িক ওয়েবসাইট এক জায়গায়',websites:'ওয়েবসাইট',complaintDesc:'অভিযোগ ও ক্লেইম ব্যবস্থাপনা',purchaseDesc:'ক্রয় আদেশ ও আমদানি ব্যবস্থাপনা',salesDesc:'বিক্রয় ও পারফরম্যান্স ড্যাশবোর্ড',warehouseDesc:'ওয়ারহাউস কার্যক্রম ও স্টক মনিটরিং',brandStockDesc:'ব্র্যান্ডভিত্তিক স্টকের সারসংক্ষেপ',rights:'সর্বস্বত্ব সংরক্ষিত।',footerNote:'লাইভ ঘড়ি · নামাজের সময় · যশোরের আবহাওয়া',prayerLoading:'যশোরের নামাজের সময় লোড হচ্ছে…',prayerError:'নামাজের সময় লোড হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।',prayerReady:'যশোরের নামাজের সময় · গণনা পদ্ধতি: Karachi',fajr:'ফজর',dhuhr:'যোহর',asr:'আসর',maghrib:'মাগরিব',isha:'এশা',tomorrowFajr:'আগামীকাল · ফজর'}};
+function tr(k){return T[lang][k]||k}
+function setLanguage(n){lang=n;localStorage.setItem('maplLang',lang);document.documentElement.lang=lang;document.body.classList.toggle('bn',lang==='bn');document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));document.getElementById('langToggle').textContent=lang==='en'?'বাংলা':'English';updateClock();if(prayerData)renderPrayer(prayerData);if(weatherData)renderWeather(weatherData);if(document.getElementById('dbDirectory').classList.contains('open'))renderDB()}
+document.getElementById('langToggle').addEventListener('click',()=>setLanguage(lang==='en'?'bn':'en'));
+function updateClock(){const d=new Date(),loc=lang==='bn'?'bn-BD':'en-GB',p=new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-US',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).formatToParts(d),g=k=>p.find(x=>x.type===k)?.value||'00';
+document.getElementById('clock').innerHTML=`${g('hour')}:${g('minute')}<span class="seconds">:${g('second')}</span><span class="ampm">${g('dayPeriod')}</span>`;
+document.getElementById('weekday').textContent=new Intl.DateTimeFormat(loc,{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+document.getElementById('banglaDate').textContent=new Intl.DateTimeFormat('bn-BD-u-ca-beng',{timeZone:TZ,day:'numeric',month:'long',year:'numeric'}).format(d);
+document.getElementById('hijriDate').textContent=new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB-u-ca-islamic-umalqura',{timeZone:TZ,calendar:'islamic-umalqura',day:'numeric',month:'long',year:'numeric'}).format(d)+(lang==='bn'?' হিজরি':'');
+document.getElementById('gregDate').textContent=new Intl.DateTimeFormat(loc,{timeZone:TZ,day:'numeric',month:'short',year:'numeric'}).format(d);
+document.getElementById('yearNow').textContent=new Intl.DateTimeFormat('en',{timeZone:TZ,year:'numeric'}).format(d)}
+let prayerData=null,prayerTimer=null,weatherData=null;
+function todayISO(){return new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}
+function cleanTime(s){return s.split(' ')[0]}
+function mins(s){const [h,m]=cleanTime(s).split(':').map(Number);return h*60+m}
+function display12(v){let [h,m]=cleanTime(v).split(':').map(Number),p=h>=12?'PM':'AM';h=h%12||12;return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} ${p}`}
+function nowMinutes(){const p=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());return +p.find(x=>x.type==='hour').value*60+ +p.find(x=>x.type==='minute').value}
+const prayerKeys=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']];
+function renderPrayer(t){const now=nowMinutes(),entries=prayerKeys.map(([label,key])=>({label:label,key:key,time:cleanTime(t[key]),minute:mins(t[key])}));
+/* note: label = lowercase i18n key, key = API field */
+const list=[['fajr','Fajr'],['dhuhr','Dhuhr'],['asr','Asr'],['maghrib','Maghrib'],['isha','Isha']].map(([k,api])=>({k,time:cleanTime(t[api]),minute:mins(t[api])}));
+let next=list.find(x=>x.minute>now),tomorrow=false;if(!next){next=list[0];tomorrow=true}
+document.getElementById('prayerGrid').innerHTML=list.map(x=>`<div class="pray ${!tomorrow&&x.k===next.k?'active':''}"><span>${tr(x.k)}</span><b>${display12(x.time)}</b></div>`).join('');
+document.getElementById('nextName').textContent=tomorrow?tr('tomorrowFajr'):tr(next.k)+' · '+display12(next.time);
+function tick(){const target=new Date();if(tomorrow)target.setDate(target.getDate()+1);const [hh,mm]=next.time.split(':').map(Number);target.setHours(hh,mm,0,0);const s=Math.floor(Math.max(0,target-new Date())/1000);document.getElementById('countdown').textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(v=>String(v).padStart(2,'0')).join(':')}
+tick();clearInterval(prayerTimer);prayerTimer=setInterval(tick,1000)}
+async function loadPrayer(){const note=document.getElementById('prayerNote');note.textContent=tr('prayerLoading');try{const [y,m,d]=todayISO().split('-'),res=await fetch(`https://api.aladhan.com/v1/timingsByCity/${d}-${m}-${y}?city=Jashore&country=Bangladesh&method=1`);if(!res.ok)throw Error('Prayer API');prayerData=(await res.json()).data.timings;renderPrayer(prayerData);note.textContent=tr('prayerReady')}catch(e){note.textContent=tr('prayerError')}}
+document.getElementById('refreshPrayer').addEventListener('click',loadPrayer);
+const W={0:['Clear sky','পরিষ্কার আকাশ','☀️'],1:['Mainly clear','মূলত পরিষ্কার','🌤️'],2:['Partly cloudy','আংশিক মেঘলা','⛅'],3:['Overcast','মেঘাচ্ছন্ন','☁️'],45:['Fog','কুয়াশা','🌫️'],48:['Rime fog','ঘন কুয়াশা','🌫️'],51:['Light drizzle','হালকা গুঁড়ি গুঁড়ি বৃষ্টি','🌦️'],53:['Drizzle','গুঁড়ি গুঁড়ি বৃষ্টি','🌦️'],55:['Dense drizzle','ঘন গুঁড়ি গুঁড়ি বৃষ্টি','🌧️'],61:['Slight rain','হালকা বৃষ্টি','🌦️'],63:['Moderate rain','মাঝারি বৃষ্টি','🌧️'],65:['Heavy rain','ভারী বৃষ্টি','🌧️'],80:['Rain showers','বৃষ্টির ঝাপটা','🌦️'],81:['Moderate showers','মাঝারি বৃষ্টির ঝাপটা','🌧️'],82:['Violent showers','প্রবল বৃষ্টির ঝাপটা','⛈️'],95:['Thunderstorm','বজ্রঝড়','⛈️'],96:['Thunderstorm with hail','শিলাবৃষ্টিসহ বজ্রঝড়','⛈️'],99:['Severe thunderstorm','তীব্র বজ্রঝড়','⛈️']};
+const wd=c=>W[c]||['Variable conditions','পরিবর্তনশীল আবহাওয়া','🌤️'];
+function renderWeather(data){const c=data.current,d=data.daily,desc=wd(c.weather_code),i=lang==='bn'?1:0,rain=d.precipitation_probability_max||[],
+names=d.time.map((x,n)=>n===0?tr('today'):new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-US',{weekday:'short',timeZone:TZ}).format(new Date(x+'T12:00:00+06:00')));
+document.getElementById('weatherContent').className='';
+document.getElementById('weatherContent').innerHTML=`<div class="weather-current-card"><div class="weather-main"><div class="weather-symbol">${desc[2]}</div><div><div class="weather-temp">${Math.round(c.temperature_2m)}°<small>C</small></div><div class="weather-condition">${desc[i]}</div></div></div><div class="weather-meta"><div class="weather-stat">${tr('feelsLike')}<b>${Math.round(c.apparent_temperature)}°C</b></div><div class="weather-stat">${tr('humidity')}<b>${Math.round(c.relative_humidity_2m)}%</b></div><div class="weather-stat">${tr('wind')}<b>${Math.round(c.wind_speed_10m)} km/h</b></div><div class="weather-stat">${tr('rainChance')}<b>${rain[0]??'—'}%</b></div></div></div><div class="weather-forecast">${d.time.map((x,n)=>{const w=wd(d.weather_code[n]);return `<div class="forecast-day"><strong>${names[n]}</strong><div class="forecast-icon">${w[2]}</div><div class="forecast-condition">${w[i]}</div><div class="forecast-temp">${Math.round(d.temperature_2m_max[n])}° / ${Math.round(d.temperature_2m_min[n])}°</div><div class="forecast-rain">${tr('rainChance')} ${rain[n]??'—'}%</div></div>`}).join('')}</div>`;
+const u=new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date());
+document.getElementById('weatherUpdated').textContent=`${tr('updated')}: ${u} · ${tr('weatherAuto')}`}
+async function loadWeather(){const box=document.getElementById('weatherContent');if(!weatherData)box.textContent=tr('weatherLoading');try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=23.1667&longitude=89.2167&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FDhaka&forecast_days=5',{cache:'no-store'});if(!r.ok)throw Error('Weather');weatherData=await r.json();renderWeather(weatherData)}catch(e){if(!weatherData)box.textContent=tr('weatherError')}}
+document.getElementById('refreshWeather').addEventListener('click',loadWeather);
+
+/* ===== Hidden Database Directory =====
+   Open: click the company logo 5 times, or add #database to the page URL.
+   Edit the list below: replace url:'#' with your Excel sheet link. */
+const DB_LINKS=[
+{name:'TVS Wholesales Portal Database',desc:'Google Sheet',url:'https://docs.google.com/spreadsheets/d/1XD9uYZvpJsIj-d6NLUNJgcYY0QQUQFLn0dlbOmKqavI/edit?gid=544591150#gid=544591150'},
+{name:'TVS Claim Database',desc:'Google Sheet',url:'https://docs.google.com/spreadsheets/d/1EErUowhfnrTX7NKEk6vWft7NebHA3SxOtREbK-PPxIU/edit?gid=0#gid=0'},
+{name:'Exporter and Product Claim Database',desc:'Google Sheet',url:'#'},
+{name:'Brand Stock Database',desc:'Google Sheet',url:'https://docs.google.com/spreadsheets/d/1xY2HwY03V9aSYSg0__4JvxYdJUoLWQkBJB1Yk0RTe2g/edit?gid=0#gid=0'},
+{name:'User ID & Password',desc:'Google Sheet',url:'https://docs.google.com/spreadsheets/d/1F2d7fZSKyryUxlpKQDspgGHJCbQ7lTiwhovUYu_fY2k/edit?usp=sharing'},
+{name:'Warehouse Monitoring Database',desc:'Google Sheet',url:'https://docs.google.com/spreadsheets/d/1CrQcUVx70SnokXfAmBameWgalQRzAE3mzARMKCmorpY/edit?usp=sharing'}
+];
+function renderDB(){document.getElementById('dbGrid').innerHTML=DB_LINKS.map(x=>{const ok=x.url&&x.url!=='#';return `<a class="db-item ${ok?'':'empty'}" href="${ok?x.url:'#'}" ${ok?'target="_blank" rel="noopener"':'onclick="return false"'}><span class="xl">X</span><div><h3>${x.name}</h3><p>${ok?x.desc:tr('dbEmpty')}</p></div>${ok?'<span class="db-open">↗</span>':''}</a>`}).join('')}
+function setDB(open){const el=document.getElementById('dbDirectory');el.classList.toggle('open',open);if(open){renderDB();el.scrollIntoView({behavior:'smooth',block:'center'});history.replaceState(null,'','#database')}else history.replaceState(null,'',location.pathname+location.search)}
+let taps=0,tapTimer;document.querySelector('.logo-wrap').addEventListener('click',()=>{taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;setDB(!document.getElementById('dbDirectory').classList.contains('open'))}});
+document.getElementById('dbClose').addEventListener('click',()=>setDB(false));
+window.addEventListener('hashchange',()=>{if(location.hash==='#database')setDB(true)});
+setLanguage(lang);if(location.hash==='#database')setDB(true);loadPrayer();loadWeather();setInterval(updateClock,1000);setInterval(loadPrayer,3600000);setInterval(loadWeather,900000);
+</script></body></html>
