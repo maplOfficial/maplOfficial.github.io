@@ -143,6 +143,12 @@ body.bn *{letter-spacing:0!important;line-height:1.6}
 .db-item h3{margin:0 0 3px;font-size:14px}.db-item p{margin:0;font-size:11px;color:#b8c6df}
 .db-open{margin-left:auto;color:var(--gold2);font-size:16px}
 @media(max-width:620px){.db-section{padding:18px 14px}}
+
+/* Live weather forecast button */
+.weather-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.weather-live-btn{border:1px solid var(--gold);background:linear-gradient(135deg,#0f1f3d,#24498a);color:var(--gold2);border-radius:999px;padding:9px 15px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 6px 16px rgba(15,31,61,.22);transition:.2s}
+.weather-live-btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,31,61,.3)}
+@media(max-width:620px){.weather-actions{flex-direction:column;align-items:flex-end}}
 </style>
 </head>
 <body><main class="shell">
@@ -165,7 +171,7 @@ body.bn *{letter-spacing:0!important;line-height:1.6}
 <section class="db-section" id="dbDirectory"><div class="db-head"><div><h2 data-i18n="dbTitle">Database Directory</h2><p data-i18n="dbSub">Excel sheet links for internal use</p></div><button class="db-close" id="dbClose" type="button" data-i18n="dbHide">Hide</button></div><div class="db-grid" id="dbGrid"></div></section>
 
 <section class="panel weather-section" aria-label="Jashore weather">
-<div class="weather-top"><div><div class="eyebrow"><span class="live-dot"></span><span data-i18n="weatherLive">LIVE WEATHER · FIXED LOCATION</span></div><h2 style="font-size:19px;margin:9px 0 3px;color:var(--navy)" data-i18n="weatherTitle">Jashore Weather</h2><div class="section-sub" data-i18n="weatherLocation">Jashore, Khulna, Bangladesh</div></div><button class="weather-refresh" id="refreshWeather" type="button">↻ <span data-i18n="refresh">Refresh</span></button></div>
+<div class="weather-top"><div><div class="eyebrow"><span class="live-dot"></span><span data-i18n="weatherLive">LIVE WEATHER · FIXED LOCATION</span></div><h2 style="font-size:19px;margin:9px 0 3px;color:var(--navy)" data-i18n="weatherTitle">Jashore Weather</h2><div class="section-sub" data-i18n="weatherLocation">Jashore, Khulna, Bangladesh</div></div><div class="weather-actions"><button class="weather-refresh" id="refreshWeather" type="button">↻ <span data-i18n="refresh">Refresh</span></button><a class="weather-live-btn" href="https://zoom.earth/places/bangladesh/jashore/#map=precipitation/model=icon" target="_blank" rel="noopener"><span data-i18n="liveForecast">Live Weather Forecast</span> ↗</a></div></div>
 <div id="weatherContent" class="weather-loading" data-i18n="weatherLoading">Loading live weather for Jashore…</div>
 <div class="weather-foot"><span id="weatherUpdated" data-i18n="weatherAuto">Automatically refreshes every 15 minutes</span><span>Source: Open-Meteo</span></div>
 </section>
@@ -174,36 +180,51 @@ body.bn *{letter-spacing:0!important;line-height:1.6}
 </main>
 <script>
 const TZ='Asia/Dhaka';let lang=localStorage.getItem('maplLang')||'en';
-const T={en:{tagline:'Corporate Website Portal',weatherLive:'LIVE WEATHER · FIXED LOCATION',weatherTitle:'Jashore Weather',weatherLocation:'Jashore, Khulna, Bangladesh',weatherLoading:'Loading live weather for Jashore…',weatherAuto:'Automatically refreshes every 15 minutes',weatherError:'Weather data is temporarily unavailable. Please refresh.',feelsLike:'Feels like',humidity:'Humidity',wind:'Wind',rainChance:'Rain chance',today:'Today',updated:'Updated',bdTime:'BANGLADESH STANDARD TIME · UTC +06:00',bangla:'Bangla',hijri:'Hijri',gregorian:'Gregorian',prayerTitle:'Prayer Times',prayerSub:'Jashore, Bangladesh · Daily schedule',refresh:'Refresh',nextPrayer:'NEXT PRAYER',remaining:'TIME REMAINING',directory:'Website Directory',tvsClaimDesc:'TVS claim data entry & tracking',dbTitle:'Database Directory',dbSub:'Excel sheet links for internal use',dbHide:'Hide',dbEmpty:'Link not added',directorySub:'Your essential MAPL business websites in one place',websites:'WEBSITES',complaintDesc:'Complaint & claim management',purchaseDesc:'Purchase orders & import tracking',salesDesc:'Sales & performance dashboard',warehouseDesc:'Warehouse activity & stock monitoring',brandStockDesc:'Brand-wise stock overview',rights:'All rights reserved.',footerNote:'Live clock · Prayer schedule · Jashore weather',prayerLoading:'Loading prayer schedule for Jashore…',prayerError:'Unable to load prayer times. Check your internet connection and refresh.',prayerReady:'Prayer times for Jashore · Calculation method: Karachi',fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',tomorrowFajr:'Tomorrow · Fajr'},
-bn:{tagline:'কর্পোরেট ওয়েবসাইট পোর্টাল',weatherLive:'লাইভ আবহাওয়া · নির্দিষ্ট অবস্থান',weatherTitle:'যশোরের আবহাওয়া',weatherLocation:'যশোর, খুলনা, বাংলাদেশ',weatherLoading:'যশোরের লাইভ আবহাওয়া লোড হচ্ছে…',weatherAuto:'প্রতি ১৫ মিনিটে স্বয়ংক্রিয়ভাবে আপডেট হয়',weatherError:'আবহাওয়ার তথ্য পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।',feelsLike:'অনুভূত তাপমাত্রা',humidity:'আর্দ্রতা',wind:'বাতাসের গতি',rainChance:'বৃষ্টির সম্ভাবনা',today:'আজ',updated:'আপডেট',bdTime:'বাংলাদেশ সময় · UTC +06:00',bangla:'বাংলা',hijri:'হিজরি',gregorian:'ইংরেজি',prayerTitle:'নামাজের সময়সূচি',prayerSub:'যশোর, বাংলাদেশ · দৈনিক সময়',refresh:'রিফ্রেশ',nextPrayer:'পরবর্তী ওয়াক্ত',remaining:'সময় বাকি',directory:'ওয়েবসাইট ডিরেক্টরি',tvsClaimDesc:'TVS ক্লেইম ডেটা এন্ট্রি ও ট্র্যাকিং',dbTitle:'ডেটাবেস ডিরেক্টরি',dbSub:'অভ্যন্তরীণ ব্যবহারের এক্সেল শিটের লিংক',dbHide:'লুকান',dbEmpty:'লিংক যোগ করা হয়নি',directorySub:'MAPL-এর প্রয়োজনীয় ব্যবসায়িক ওয়েবসাইট এক জায়গায়',websites:'ওয়েবসাইট',complaintDesc:'অভিযোগ ও ক্লেইম ব্যবস্থাপনা',purchaseDesc:'ক্রয় আদেশ ও আমদানি ব্যবস্থাপনা',salesDesc:'বিক্রয় ও পারফরম্যান্স ড্যাশবোর্ড',warehouseDesc:'ওয়ারহাউস কার্যক্রম ও স্টক মনিটরিং',brandStockDesc:'ব্র্যান্ডভিত্তিক স্টকের সারসংক্ষেপ',rights:'সর্বস্বত্ব সংরক্ষিত।',footerNote:'লাইভ ঘড়ি · নামাজের সময় · যশোরের আবহাওয়া',prayerLoading:'যশোরের নামাজের সময় লোড হচ্ছে…',prayerError:'নামাজের সময় লোড হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।',prayerReady:'যশোরের নামাজের সময় · গণনা পদ্ধতি: Karachi',fajr:'ফজর',dhuhr:'যোহর',asr:'আসর',maghrib:'মাগরিব',isha:'এশা',tomorrowFajr:'আগামীকাল · ফজর'}};
+const T={en:{liveForecast:'Live Weather Forecast',tagline:'Corporate Website Portal',weatherLive:'LIVE WEATHER · FIXED LOCATION',weatherTitle:'Jashore Weather',weatherLocation:'Jashore, Khulna, Bangladesh',weatherLoading:'Loading live weather for Jashore…',weatherAuto:'Automatically refreshes every 15 minutes',weatherError:'Weather data is temporarily unavailable. Please refresh.',feelsLike:'Feels like',humidity:'Humidity',wind:'Wind',rainChance:'Rain chance',today:'Today',updated:'Updated',bdTime:'BANGLADESH STANDARD TIME · UTC +06:00',bangla:'Bangla',hijri:'Hijri',gregorian:'Gregorian',prayerTitle:'Prayer Times',prayerSub:'Jashore, Bangladesh · Daily schedule',refresh:'Refresh',nextPrayer:'NEXT PRAYER',remaining:'TIME REMAINING',directory:'Website Directory',tvsClaimDesc:'TVS claim data entry & tracking',dbTitle:'Database Directory',dbSub:'Excel sheet links for internal use',dbHide:'Hide',dbEmpty:'Link not added',directorySub:'Your essential MAPL business websites in one place',websites:'WEBSITES',complaintDesc:'Complaint & claim management',purchaseDesc:'Purchase orders & import tracking',salesDesc:'Sales & performance dashboard',warehouseDesc:'Warehouse activity & stock monitoring',brandStockDesc:'Brand-wise stock overview',rights:'All rights reserved.',footerNote:'Live clock · Prayer schedule · Jashore weather',prayerLoading:'Loading prayer schedule for Jashore…',prayerError:'Unable to load prayer times. Check your internet connection and refresh.',prayerReady:'Prayer times for Jashore · Calculation method: Karachi',fajr:'Fajr',dhuhr:'Dhuhr',asr:'Asr',maghrib:'Maghrib',isha:'Isha',tomorrowFajr:'Tomorrow · Fajr'},
+bn:{liveForecast:'লাইভ আবহাওয়ার পূর্বাভাস',tagline:'কর্পোরেট ওয়েবসাইট পোর্টাল',weatherLive:'লাইভ আবহাওয়া · নির্দিষ্ট অবস্থান',weatherTitle:'যশোরের আবহাওয়া',weatherLocation:'যশোর, খুলনা, বাংলাদেশ',weatherLoading:'যশোরের লাইভ আবহাওয়া লোড হচ্ছে…',weatherAuto:'প্রতি ১৫ মিনিটে স্বয়ংক্রিয়ভাবে আপডেট হয়',weatherError:'আবহাওয়ার তথ্য পাওয়া যাচ্ছে না। আবার চেষ্টা করুন।',feelsLike:'অনুভূত তাপমাত্রা',humidity:'আর্দ্রতা',wind:'বাতাসের গতি',rainChance:'বৃষ্টির সম্ভাবনা',today:'আজ',updated:'আপডেট',bdTime:'বাংলাদেশ সময় · UTC +06:00',bangla:'বাংলা',hijri:'হিজরি',gregorian:'ইংরেজি',prayerTitle:'নামাজের সময়সূচি',prayerSub:'যশোর, বাংলাদেশ · দৈনিক সময়',refresh:'রিফ্রেশ',nextPrayer:'পরবর্তী ওয়াক্ত',remaining:'সময় বাকি',directory:'ওয়েবসাইট ডিরেক্টরি',tvsClaimDesc:'TVS ক্লেইম ডেটা এন্ট্রি ও ট্র্যাকিং',dbTitle:'ডেটাবেস ডিরেক্টরি',dbSub:'অভ্যন্তরীণ ব্যবহারের এক্সেল শিটের লিংক',dbHide:'লুকান',dbEmpty:'লিংক যোগ করা হয়নি',directorySub:'MAPL-এর প্রয়োজনীয় ব্যবসায়িক ওয়েবসাইট এক জায়গায়',websites:'ওয়েবসাইট',complaintDesc:'অভিযোগ ও ক্লেইম ব্যবস্থাপনা',purchaseDesc:'ক্রয় আদেশ ও আমদানি ব্যবস্থাপনা',salesDesc:'বিক্রয় ও পারফরম্যান্স ড্যাশবোর্ড',warehouseDesc:'ওয়ারহাউস কার্যক্রম ও স্টক মনিটরিং',brandStockDesc:'ব্র্যান্ডভিত্তিক স্টকের সারসংক্ষেপ',rights:'সর্বস্বত্ব সংরক্ষিত।',footerNote:'লাইভ ঘড়ি · নামাজের সময় · যশোরের আবহাওয়া',prayerLoading:'যশোরের নামাজের সময় লোড হচ্ছে…',prayerError:'নামাজের সময় লোড হয়নি। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।',prayerReady:'যশোরের নামাজের সময় · গণনা পদ্ধতি: Karachi',fajr:'ফজর',dhuhr:'যোহর',asr:'আসর',maghrib:'মাগরিব',isha:'এশা',tomorrowFajr:'আগামীকাল · ফজর'}};
 function tr(k){return T[lang][k]||k}
 function setLanguage(n){lang=n;localStorage.setItem('maplLang',lang);document.documentElement.lang=lang;document.body.classList.toggle('bn',lang==='bn');document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));document.getElementById('langToggle').textContent=lang==='en'?'বাংলা':'English';updateClock();if(prayerData)renderPrayer(prayerData);if(weatherData)renderWeather(weatherData);if(document.getElementById('dbDirectory').classList.contains('open'))renderDB()}
 document.getElementById('langToggle').addEventListener('click',()=>setLanguage(lang==='en'?'bn':'en'));
 
-/* ===== Bangla (Bengali) calendar - Bangladesh revised calendar =====
-   New year = 14 April. Boishakh-Bhadro 31 days, Ashwin-Choitro 30 days,
-   Falgun 31 days in leap years. BANGLA_OFFSET shifts the result by days
-   (-1 = one day behind, matches calendars showing 25 Agrahayan on 10 Dec 2026;
-    0 = strict official rule, which gives 26 Agrahayan). */
+/* ===== Bangla (Bengali) calendar - Bangladesh official calendar (revised 2019) =====
+   New year = 14 April. Boishakh-Ashwin 31 days, Kartik-Magh 30 days,
+   Falgun 29 days (30 in leap years), Choitro 30 days. Date changes at 12:00 midnight. */
 const BN_MONTHS={en:['Boishakh','Joishtho','Asharh','Srabon','Bhadro','Ashwin','Kartik','Agrahayan','Poush','Magh','Falgun','Choitro'],bn:['বৈশাখ','জ্যৈষ্ঠ','আষাঢ়','শ্রাবণ','ভাদ্র','আশ্বিন','কার্তিক','অগ্রহায়ণ','পৌষ','মাঘ','ফাল্গুন','চৈত্র']};
-const BANGLA_OFFSET=-1;
 function banglaDate(){
   const p=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);
-  let gy=p[0];const today=Date.UTC(p[0],p[1]-1,p[2])+BANGLA_OFFSET*864e5;
+  let gy=p[0];const today=Date.UTC(p[0],p[1]-1,p[2]);
   if(today<Date.UTC(gy,3,14))gy--;
   let left=Math.round((today-Date.UTC(gy,3,14))/864e5);
   const ly=y=>(y%4===0&&y%100!==0)||y%400===0;
-  const len=[31,31,31,31,31,30,30,30,30,30,ly(gy+1)?31:30,30];
+  const len=[31,31,31,31,31,31,30,30,30,30,ly(gy+1)?30:29,30];
   let m=0;while(left>=len[m]){left-=len[m];m++}
   const n=v=>lang==='bn'?v.toLocaleString('bn-BD',{useGrouping:false}):v;
   return `${n(left+1)} ${BN_MONTHS[lang][m]}, ${n(gy-593)}`;
+}
+
+/* ===== Hijri calendar =====
+   Calculated here (Umm al-Qura month lengths, 1447-1479 AH) so that every phone and laptop shows the same date.
+   HIJRI_OFFSET: moon sighting adjustment in days. -1 = Bangladesh (one day after Saudi Arabia), 0 = Saudi date. */
+const HIJRI_OFFSET=-1;
+const HIJRI_YEARS=[1373,2778,1748,1701,2855,2637,1197,1389,2906,1876,3913,3730,3366,2646,854,1717,2986,2962,2853,1675,2715,1370,2778,1460,3497,2898,2714,1334,630,1397,2802,1748,1705];
+const HIJRI_MONTHS={en:['Muharram','Safar','Rabiʻ I','Rabiʻ II','Jumada I','Jumada II','Rajab','Shaʻban','Ramadan','Shawwal','Dhuʻl-Qiʻdah','Dhuʻl-Hijjah'],bn:['মুহাররম','সফর','রবিউল আউয়াল','রবিউস সানি','জমাদিউল আউয়াল','জমাদিউস সানি','রজব','শাবান','রমজান','শাওয়াল','জিলকদ','জিলহজ']};
+function hijriDate(){
+  const p=todayISO().split('-').map(Number);
+  let left=Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(2025,5,26))/864e5)+HIJRI_OFFSET;
+  const n=v=>lang==='bn'?v.toLocaleString('bn-BD',{useGrouping:false}):v;
+  for(let y=0;y<HIJRI_YEARS.length;y++)for(let m=0;m<12;m++){
+    const len=HIJRI_YEARS[y]>>m&1?30:29;
+    if(left<len)return `${n(left+1)} ${HIJRI_MONTHS[lang][m]}${lang==='bn'?',':''} ${n(1447+y)} ${lang==='bn'?'হিজরি':'AH'}`;
+    left-=len;
+  }
+  return '--';
 }
 
 function updateClock(){const d=new Date(),loc=lang==='bn'?'bn-BD':'en-GB',p=new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-US',{timeZone:TZ,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).formatToParts(d),g=k=>p.find(x=>x.type===k)?.value||'00';
 document.getElementById('clock').innerHTML=`${g('hour')}:${g('minute')}<span class="seconds">:${g('second')}</span><span class="ampm">${g('dayPeriod')}</span>`;
 document.getElementById('weekday').textContent=new Intl.DateTimeFormat(loc,{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
 document.getElementById('banglaDate').textContent=banglaDate();
-document.getElementById('hijriDate').textContent=new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB-u-ca-islamic-umalqura',{timeZone:TZ,calendar:'islamic-umalqura',day:'numeric',month:'long',year:'numeric'}).format(d)+(lang==='bn'?' হিজরি':'');
+document.getElementById('hijriDate').textContent=hijriDate();
 document.getElementById('gregDate').textContent=new Intl.DateTimeFormat(loc,{timeZone:TZ,day:'numeric',month:'short',year:'numeric'}).format(d);
 document.getElementById('yearNow').textContent=new Intl.DateTimeFormat('en',{timeZone:TZ,year:'numeric'}).format(d)}
 let prayerData=null,prayerTimer=null,weatherData=null;
@@ -248,5 +269,9 @@ function setDB(open){const el=document.getElementById('dbDirectory');el.classLis
 let taps=0,tapTimer;document.querySelector('.logo-wrap').addEventListener('click',()=>{taps++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;setDB(!document.getElementById('dbDirectory').classList.contains('open'))}});
 document.getElementById('dbClose').addEventListener('click',()=>setDB(false));
 window.addEventListener('hashchange',()=>{if(location.hash==='#database')setDB(true)});
-setLanguage(lang);if(location.hash==='#database')setDB(true);loadPrayer();loadWeather();setInterval(updateClock,1000);setInterval(loadPrayer,3600000);setInterval(loadWeather,900000);
+setLanguage(lang);if(location.hash==='#database')setDB(true);loadPrayer();loadWeather();setInterval(updateClock,1000);
+/* Reload prayer times and weather as soon as the date changes at 12:00 midnight (Bangladesh time) */
+let currentDay=todayISO();
+function checkNewDay(){const t=todayISO();if(t===currentDay)return;currentDay=t;updateClock();loadPrayer();loadWeather()}
+setInterval(checkNewDay,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewDay()});setInterval(loadPrayer,3600000);setInterval(loadWeather,900000);
 </script></body></html>
